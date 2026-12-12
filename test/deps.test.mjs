@@ -168,9 +168,29 @@ test("an untagged dependency waits on a first tag, and an unreadable one on its 
 test("the untagged state gets its own badge", () => {
   const g = graph();
   g.edges[0].state = "untagged";
+  const direct = (h) => h.slice(h.indexOf('<ul class="direct">'));
+  assert.ok(direct(renderDeps(g, C, NOW)).includes('pin pin-untagged">untagged</span>'));
+  g.edges[0].state = "unknown";
+  assert.ok(!direct(renderDeps(g, C, NOW)).includes('pin pin-untagged">untagged</span>'));
+});
+
+test("an untagged edge is drawn with its own class and arrow", () => {
+  const g = graph();
+  g.edges[0].state = "untagged";
   const html = renderDeps(g, C, NOW);
-  assert.match(html, /pin-untagged/);
-  assert.ok(!/pin pin-unknown">untagged/.test(html));
+  assert.match(html, /class="edge edge-untagged"/);
+  assert.match(html, /marker-end="url\(#arrow-untagged\)"/);
+});
+
+test("the ready count leaves out jolt-lang pins, which are manual", () => {
+  const g = graph();
+  g.libraries.push(lib("jolt-lang/x"));
+  const m = edge("jlt-commons/b", "jolt-lang/x", "behind", { tag: "v0.1.0", sha: null });
+  g.edges.push(m);
+  g.ready = [readyEntry(edgeAC(g)), readyEntry(m)];
+  const html = renderDeps(g, null, NOW);
+  assert.match(html, /1 ready now/);
+  assert.ok(!/2 ready now/.test(html));
 });
 
 test("the summary counts ready pins only when the file has a ready list", () => {
@@ -183,4 +203,12 @@ test("the summary counts ready pins only when the file has a ready list", () => 
 test("an old file without ready or blocked_by renders as before", () => {
   const html = renderDeps(graph(), C, NOW);
   assert.ok(!/waiting on|ready now|manual/.test(html));
+});
+
+test("a behind pin that is not ready and has nothing named blocking it reads not ready yet", () => {
+  const g = graph();
+  g.ready = [];
+  libOf(g, A).blocked_by = [];
+  assert.deepEqual(readiness(g, edgeAC(g)), { kind: "not-ready" });
+  assert.match(renderDeps(g, C, NOW), /not ready yet/);
 });
