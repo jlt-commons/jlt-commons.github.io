@@ -141,8 +141,8 @@ function pinText(e) {
 }
 
 // Whether a behind pin can be bumped now: kind is ready, manual, no-tag,
-// unreadable, waiting (with on: ids) or not-ready. Null when the file has no ready list
-// (an older deps.json) or the pin is not behind.
+// unreadable, bb-unreadable, waiting (with on: ids) or not-ready. Null when
+// the file has no ready list (an older deps.json) or the pin is not behind.
 export function readiness(graph, edge) {
   if (edge.state !== "behind" || !Array.isArray(graph.ready)) return null;
   if (String(edge.to).startsWith("jolt-lang/")) return { kind: "manual" };
@@ -150,6 +150,7 @@ export function readiness(graph, edge) {
   const l = byId(graph).get(edge.from);
   if (l && l.latest && !l.latest.tag) return { kind: "no-tag" };
   if (l && l.unreadable) return { kind: "unreadable" };
+  if (l && l.bb_unreadable) return { kind: "bb-unreadable" };
   if (l && Array.isArray(l.blocked_by) && l.blocked_by.length) return { kind: "waiting", on: l.blocked_by };
   return { kind: "not-ready" };
 }
@@ -161,6 +162,7 @@ function readinessLabel(r) {
     manual: "manual (jolt-lang)",
     "no-tag": "waiting on a first tag",
     unreadable: "waiting on its deps.edn",
+    "bb-unreadable": "waiting on its bb.edn",
     "not-ready": "not ready yet",
   }[r.kind];
   const label = r.kind === "waiting" ? `waiting on ${r.on.map((id) => self(id)).join(", ")}` : escapeHtml(text);

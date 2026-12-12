@@ -165,6 +165,14 @@ test("an untagged dependency waits on a first tag, and an unreadable one on its 
   assert.match(renderDeps(u, C, NOW), /waiting on its deps\.edn/);
 });
 
+test("an unreadable bb.edn waits on its bb.edn", () => {
+  const g = graph();
+  g.ready = [];
+  libOf(g, A).bb_unreadable = true;
+  assert.deepEqual(readiness(g, edgeAC(g)), { kind: "bb-unreadable" });
+  assert.match(renderDeps(g, C, NOW), /waiting on its bb\.edn/);
+});
+
 test("the untagged state gets its own badge", () => {
   const g = graph();
   g.edges[0].state = "untagged";
