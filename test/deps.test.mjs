@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { layout, releaseSteps, renderDeps } from "../docs/fleet/deps.js";
+import { layout, readiness, releaseSteps, renderDeps } from "../docs/fleet/deps.js";
 
 const NOW = Date.parse("2026-11-20T12:00:00Z");
 const sha = (c) => c.repeat(40);
@@ -110,4 +110,113 @@ test("an unknown schema or a day-old file is flagged", () => {
   const g = graph();
   g.generated_at = "2026-11-18T00:00:00Z";
   assert.match(renderDeps(g, null, NOW), /stale/);
+});
+
+const A = "jlt-commons/a";
+const C = "jlt-commons/c";
+const edgeAC = (g) => g.edges.find((e) => e.from === A && e.to === C);
+const readyEntry = (e) => ({ from: e.from, to: e.to, latest: { tag: "v1.0.0", sha: sha("1") }, pins: e.pins });
+const libOf = (g, id) => g.libraries.find((l) => l.id === id);
+
+test("readiness is null for a pin that is not behind, or when the file has no ready list", () => {
+  const g = graph();
+  g.ready = [];
+  assert.equal(readiness(g, g.edges[1]), null);
+  const old = graph();
+  assert.equal(readiness(old, edgeAC(old)), null);
+});
+
+test("a behind pin into jolt-lang is manual, even when ready", () => {
+  const g = graph();
+  g.libraries.push(lib("jolt-lang/x"));
+  const e = edge("jlt-commons/b", "jolt-lang/x", "behind", { tag: "v0.1.0", sha: null });
+  g.edges.push(e);
+  g.ready = [readyEntry(e)];
+  assert.deepEqual(readiness(g, e), { kind: "manual" });
+});
+
+test("a ready pin reads ready now in the detail", () => {
+  const g = graph();
+  g.ready = [readyEntry(edgeAC(g))];
+  assert.deepEqual(readiness(g, edgeAC(g)), { kind: "ready" });
+  assert.match(renderDeps(g, C, NOW), /ready now/);
+});
+
+test("a blocked pin names what it waits on", () => {
+  const g = graph();
+  g.ready = [];
+  libOf(g, A).blocked_by = ["jlt-commons/b"];
+  assert.deepEqual(readiness(g, edgeAC(g)), { kind: "waiting", on: ["jlt-commons/b"] });
+  const html = renderDeps(g, C, NOW);
+  assert.match(html, /waiting on/);
+  assert.ok(html.includes('href="#jlt-commons%2Fb"'));
+});
+
+test("an untagged dependency waits on a first tag, and an unreadable one on its deps.edn", () => {
+  const g = graph();
+  g.ready = [];
+  libOf(g, A).latest = { tag: null, sha: sha("3") };
+  assert.deepEqual(readiness(g, edgeAC(g)), { kind: "no-tag" });
+  assert.match(renderDeps(g, C, NOW), /waiting on a first tag/);
+  const u = graph();
+  u.ready = [];
+  libOf(u, A).unreadable = true;
+  assert.deepEqual(readiness(u, edgeAC(u)), { kind: "unreadable" });
+  assert.match(renderDeps(u, C, NOW), /waiting on its deps\.edn/);
+});
+
+test("an unreadable bb.edn waits on its bb.edn", () => {
+  const g = graph();
+  g.ready = [];
+  libOf(g, A).bb_unreadable = true;
+  assert.deepEqual(readiness(g, edgeAC(g)), { kind: "bb-unreadable" });
+  assert.match(renderDeps(g, C, NOW), /waiting on its bb\.edn/);
+});
+
+test("the untagged state gets its own badge", () => {
+  const g = graph();
+  g.edges[0].state = "untagged";
+  const direct = (h) => h.slice(h.indexOf('<ul class="direct">'));
+  assert.ok(direct(renderDeps(g, C, NOW)).includes('pin pin-untagged">untagged</span>'));
+  g.edges[0].state = "unknown";
+  assert.ok(!direct(renderDeps(g, C, NOW)).includes('pin pin-untagged">untagged</span>'));
+});
+
+test("an untagged edge is drawn with its own class and arrow", () => {
+  const g = graph();
+  g.edges[0].state = "untagged";
+  const html = renderDeps(g, C, NOW);
+  assert.match(html, /class="edge edge-untagged"/);
+  assert.match(html, /marker-end="url\(#arrow-untagged\)"/);
+});
+
+test("the ready count leaves out jolt-lang pins, which are manual", () => {
+  const g = graph();
+  g.libraries.push(lib("jolt-lang/x"));
+  const m = edge("jlt-commons/b", "jolt-lang/x", "behind", { tag: "v0.1.0", sha: null });
+  g.edges.push(m);
+  g.ready = [readyEntry(edgeAC(g)), readyEntry(m)];
+  const html = renderDeps(g, null, NOW);
+  assert.match(html, /1 ready now/);
+  assert.ok(!/2 ready now/.test(html));
+});
+
+test("the summary counts ready pins only when the file has a ready list", () => {
+  const g = graph();
+  g.ready = [readyEntry(g.edges[0]), readyEntry(g.edges[2])];
+  assert.match(renderDeps(g, null, NOW), /2 ready now/);
+  assert.ok(!/ready now/.test(renderDeps(graph(), null, NOW)));
+});
+
+test("an old file without ready or blocked_by renders as before", () => {
+  const html = renderDeps(graph(), C, NOW);
+  assert.ok(!/waiting on|ready now|manual/.test(html));
+});
+
+test("a behind pin that is not ready and has nothing named blocking it reads not ready yet", () => {
+  const g = graph();
+  g.ready = [];
+  libOf(g, A).blocked_by = [];
+  assert.deepEqual(readiness(g, edgeAC(g)), { kind: "not-ready" });
+  assert.match(renderDeps(g, C, NOW), /not ready yet/);
 });

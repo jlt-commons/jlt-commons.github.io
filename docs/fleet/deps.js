@@ -140,8 +140,37 @@ function pinText(e) {
   return `${at}${resolved}${more}`;
 }
 
+// Whether a behind pin can be bumped now: kind is ready, manual, no-tag,
+// unreadable, bb-unreadable, waiting (with on: ids) or not-ready. Null when
+// the file has no ready list (an older deps.json) or the pin is not behind.
+export function readiness(graph, edge) {
+  if (edge.state !== "behind" || !Array.isArray(graph.ready)) return null;
+  if (String(edge.to).startsWith("jolt-lang/")) return { kind: "manual" };
+  if (graph.ready.some((r) => r.from === edge.from && r.to === edge.to)) return { kind: "ready" };
+  const l = byId(graph).get(edge.from);
+  if (l && l.latest && !l.latest.tag) return { kind: "no-tag" };
+  if (l && l.unreadable) return { kind: "unreadable" };
+  if (l && l.bb_unreadable) return { kind: "bb-unreadable" };
+  if (l && Array.isArray(l.blocked_by) && l.blocked_by.length) return { kind: "waiting", on: l.blocked_by };
+  return { kind: "not-ready" };
+}
+
+function readinessLabel(r) {
+  if (!r) return "";
+  const text = {
+    ready: "ready now",
+    manual: "manual (jolt-lang)",
+    "no-tag": "waiting on a first tag",
+    unreadable: "waiting on its deps.edn",
+    "bb-unreadable": "waiting on its bb.edn",
+    "not-ready": "not ready yet",
+  }[r.kind];
+  const label = r.kind === "waiting" ? `waiting on ${r.on.map((id) => self(id)).join(", ")}` : escapeHtml(text);
+  return ` <span class="ready ready-${r.kind}">${label}</span>`;
+}
+
 function stateBadge(state) {
-  const s = ["current", "behind"].includes(state) ? state : "unknown";
+  const s = ["current", "behind", "untagged"].includes(state) ? state : "unknown";
   return `<span class="pin pin-${s}">${s}</span>`;
 }
 
@@ -173,7 +202,7 @@ function renderSvg(lay, selId) {
       const b = pos.get(e.to);
       const x1 = a.x + NODE_W, y1 = a.y + NODE_H / 2, x2 = b.x, y2 = b.y + NODE_H / 2;
       const dx = Math.max(40, Math.abs(x2 - x1) / 2);
-      const s = ["current", "behind"].includes(e.state) ? e.state : "unknown";
+      const s = ["current", "behind", "untagged"].includes(e.state) ? e.state : "unknown";
       return `<path class="edge edge-${s}" d="M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}" marker-end="url(#arrow-${s})"><title>${escapeHtml(`${e.to} pins ${e.from} at ${pinText(e)}: ${s}`)}</title></path>`;
     })
     .join("");
@@ -192,8 +221,8 @@ function renderSvg(lay, selId) {
     `<marker id="arrow-${s}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrow-${s}"/></marker>`;
   return `<div class="graph-wrap" tabindex="0" role="region" aria-label="Dependency graph">
 <svg class="deps-graph" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Libraries upstream on the left, dependents in update order on the right">
-<defs>${marker("current")}${marker("behind")}${marker("unknown")}</defs>${edges}${nodes}</svg></div>
-<p class="legend"><span class="pin pin-current">current</span> pins the latest tag (or head, if untagged) <span class="pin pin-behind">behind</span> pins something older <span class="pin pin-unknown">unknown</span> could not tell</p>`;
+<defs>${marker("current")}${marker("behind")}${marker("unknown")}${marker("untagged")}</defs>${edges}${nodes}</svg></div>
+<p class="legend"><span class="pin pin-current">current</span> pins the latest tag (or head, if untagged) <span class="pin pin-behind">behind</span> pins something older <span class="pin pin-unknown">unknown</span> could not tell <span class="pin pin-untagged">untagged</span> off the head of a library kept untagged on purpose</p>`;
 }
 
 function renderList(graph, selId) {
@@ -249,7 +278,7 @@ function renderDetail(graph, id) {
 
   const deps = incoming.length
     ? `<ul class="direct">${incoming
-        .map((e) => `<li>${self(e.from)} at <code>${escapeHtml(pinText(e))}</code>, latest <code>${escapeHtml(latestText(libs.get(e.from)))}</code> ${stateBadge(e.state)}</li>`)
+        .map((e) => `<li>${self(e.from)} at <code>${escapeHtml(pinText(e))}</code>, latest <code>${escapeHtml(latestText(libs.get(e.from)))}</code> ${stateBadge(e.state)}${readinessLabel(readiness(graph, e))}</li>`)
         .join("")}</ul>`
     : `<p class="dim">No dependencies inside jlt-commons or jolt-lang.</p>`;
 
@@ -268,7 +297,7 @@ export function renderDeps(graph, selId, nowMs) {
     ? `<p class="fleet-warn" role="alert">This data is stale. It was generated at ${escapeHtml(graph.generated_at)}, more than a day ago. Check the <a href="${DEPS_RUNS_PAGE}">deps runs</a>.</p>`
     : "";
   const behind = graph.edges.filter((e) => e.state === "behind").length;
-  const meta = `<p class="dim">${graph.libraries.length} repositories, ${graph.edges.length} pins between them, ${behind} behind. Generated ${escapeHtml(graph.generated_at)}.</p>`;
+  const meta = `<p class="dim">${graph.libraries.length} repositories, ${graph.edges.length} pins between them, ${behind} behind${Array.isArray(graph.ready) ? `, ${graph.ready.filter((r) => !String(r.to).startsWith("jolt-lang/")).length} ready now` : ""}. Generated ${escapeHtml(graph.generated_at)}.</p>`;
   const detail = selId ? renderDetail(graph, selId) : `<p class="dim">Pick a library to see what it depends on, what depends on it, and the order to retag its dependents after a new release.</p>`;
   return `${stale}${meta}<div class="deps-layout">${renderList(graph, selId)}<div class="deps-detail" id="deps-detail">${detail}</div></div>`;
 }

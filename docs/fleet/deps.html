@@ -82,6 +82,8 @@
     .edge-current, .arrow-current { stroke: var(--ok); fill: var(--ok); }
     .edge-behind, .arrow-behind { stroke: var(--warn); fill: var(--warn); }
     .edge-unknown, .arrow-unknown { stroke: var(--muted); fill: var(--muted); }
+    .edge-untagged, .arrow-untagged { stroke: var(--muted); fill: var(--muted); }
+    .deps-graph .edge-untagged { stroke-dasharray: 2 3; }
     .deps-graph .edge { fill: none; }
     .deps-graph .edge-behind { stroke-dasharray: 5 3; }
     .legend { font-size: 0.8rem; color: var(--text-dim); margin: 0.4rem 0 1rem; }
@@ -89,6 +91,9 @@
     .pin { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 0 0.4rem; border-radius: 999px;
            border: 1px solid currentColor; line-height: 1.4; }
     .pin-current { color: var(--ok); } .pin-behind { color: var(--warn); } .pin-unknown { color: var(--muted); }
+    .pin-untagged { color: var(--muted); border-style: dashed; }
+    .ready { font-size: 0.8rem; color: var(--text-dim); }
+    .ready-ready { color: var(--ok); font-weight: 600; }
     .waves { padding-left: 0; list-style: none; }
     .waves > li { border-left: 3px solid var(--border); padding: 0 0 0.5rem 0.9rem; margin-bottom: 0.5rem; }
     .waves h4 { margin: 0 0 0.25rem; font-size: 0.85rem; }
