@@ -31,7 +31,7 @@
     <p>
       New work started here. Ports of widely used Clojure libraries, and new libraries
       that belong beside the language rather than inside it. Jolt's own author has
-      started twenty this way. The bar is a real gap and someone willing to maintain it, which is
+      started twenty-five this way. The bar is a real gap and someone willing to maintain it, which is
       deliberately low while Jolt is this young.
     </p>
   </article>
@@ -40,10 +40,10 @@
 <section class="projects">
   <h2>Projects</h2>
   <p>
-    Thirty-seven so far. Six arrived by adoption, transferred rather than forked, so their
-    history and issues came with them and each kept its original maintainer. Four moved
+    Forty-nine so far. Thirteen arrived by adoption, transferred from their maintainers' own
+    accounts so their history and issues came with them. Four moved
     over from <a href="https://github.com/jolt-lang">jolt-lang</a>, the split Jolt's
-    author proposed. Twenty-seven were started here, by two different people.
+    author proposed. Thirty-two were started here, by two different people.
   </p>
 
   <h3>Graphics and games</h3>
@@ -154,6 +154,14 @@
       <a href="https://github.com/jlt-commons/glimmer-bui">glimmer-bui</a> -
       a backend for <a href="https://github.com/jolt-lang/glimmer">glimmer</a> over <a href="https://github.com/ppmpreetham/BUI">BUI</a>, Blender's UI as a standalone C library: panels, number sliders, color swatches, with damage-driven rendering that costs nothing while idle.
     </li>
+    <li>
+      <a href="https://github.com/jlt-commons/cui-jolt">cui-jolt</a> -
+      bindings for <a href="https://github.com/yappologistic/CUI">CUI</a>, about 150 native UI components for C, with the whole API generated from its headers.
+    </li>
+    <li>
+      <a href="https://github.com/jlt-commons/jolt-skald">jolt-skald</a> -
+      native desktop GUIs rendered by <a href="https://github.com/BuLEEto/Skald">Skald</a>, the Elm-architecture GUI framework for Odin.
+    </li>
   </ul>
 
   <h3>Concurrency and state</h3>
@@ -181,6 +189,23 @@
       <a href="https://github.com/jlt-commons/duratom">duratom</a> -
       a durable atom that writes every change through to a pluggable backend. A port of
       <a href="https://github.com/jimpil/duratom">jimpil/duratom</a>.
+    </li>
+    <li>
+      <a href="https://github.com/jlt-commons/warden">warden</a> -
+      circuit breaker, retry, rate limiter, bulkhead, time limiter and cache, with <a href="https://github.com/resilience4j/resilience4j">resilience4j</a>'s semantics in plain Clojure.
+    </li>
+  </ul>
+
+  <h3>Networking</h3>
+  <ul>
+    <li>
+      <a href="https://github.com/jlt-commons/plumeria">plumeria</a> -
+      a keep-alive HTTP/1.1 server that runs each connection on its own Jolt fiber, so handlers make plain blocking calls while the sockets underneath stay non-blocking.
+      <a href="https://jlt-commons.github.io/plumeria/">Docs</a>.
+    </li>
+    <li>
+      <a href="https://github.com/jlt-commons/h2o-jolt">h2o-jolt</a> -
+      a Ring adapter over the <a href="https://github.com/h2o/h2o">h2o</a> HTTP server, serving HTTP/1.1 and HTTP/2 in cleartext or over TLS.
     </li>
   </ul>
 
@@ -215,6 +240,22 @@
       <a href="https://github.com/jlt-commons/dodeca">dodeca</a> -
       a port of <a href="https://github.com/felixpalmer/a5">A5</a>, the equal-area pentagonal discrete global grid: indexing, the cell hierarchy, cell measures and grid disks.
     </li>
+    <li>
+      <a href="https://github.com/jlt-commons/buzz-parse">buzz-parse</a> -
+      an HTML parser built on <a href="https://github.com/lexbor/lexbor">lexbor</a>, with <a href="https://github.com/weavejester/crouton">crouton</a>'s API plus CSS selectors and fragment parsing.
+    </li>
+    <li>
+      <a href="https://github.com/jlt-commons/jotdown">jotdown</a> -
+      a dependency-free Markdown parser for CommonMark and GitHub's extensions, with hiccup or HTML output. A port of <a href="https://github.com/localixai/flowdown">flowdown</a>.
+    </li>
+    <li>
+      <a href="https://github.com/jlt-commons/yyjson-jolt">yyjson-jolt</a> -
+      JSON over the <a href="https://github.com/ibireme/yyjson">yyjson</a> C library, with a <code>clojure.data.json</code>-shaped API.
+    </li>
+    <li>
+      <a href="https://github.com/jlt-commons/minisign-jolt">minisign-jolt</a> -
+      <a href="https://github.com/jedisct1/minisign">minisign</a> signatures: generate keys, sign and verify, with files the minisign CLI reads and writes.
+    </li>
   </ul>
 
   <h3>Checking and deciding</h3>
@@ -238,6 +279,11 @@
       code metrics for Clojure, Jolt and Scheme, led by a ranked refactoring queue. Every metric is checked against a writ spec.
     </li>
     <li>
+      <a href="https://github.com/jlt-commons/is-jolt-fast-yet">is-jolt-fast-yet</a> -
+      benchmarks tracking how Jolt performs against JVM Clojure, babashka and jank over time. A fork of <a href="https://github.com/kylc/is-jank-fast-yet">is-jank-fast-yet</a>.
+      <a href="https://jlt-commons.github.io/is-jolt-fast-yet/">Results</a>.
+    </li>
+    <li>
       <a href="https://github.com/jlt-commons/overseer">overseer</a> -
       a local-first agent loop: sensors watch the screen, camera or clipboard, lev decides, and a Jolt function acts on the answer.
     </li>
@@ -258,14 +304,22 @@
       agent skills for building on the jolt-lang and jlt-commons stack, from projects and FFI to web, data, GUI, games and concurrency.
     </li>
     <li>
-      <a href="https://github.com/jlt-commons/nrepl-kimi-code-plugin">nrepl-kimi-code-plugin</a> -
+      <a href="https://github.com/jlt-commons/jolt-kimi-plugin">jolt-kimi-plugin</a> -
       a Kimi Code plugin, written in Jolt, that evaluates in a persistent Jolt nREPL session.
+    </li>
+    <li>
+      <a href="https://github.com/jlt-commons/jolt-claude-plugin">jolt-claude-plugin</a> -
+      a Claude Code plugin that runs jolt-lsp after every edit of a Clojure file, repairing a dropped paren where it can and reporting what it can't.
+    </li>
+    <li>
+      <a href="https://github.com/jlt-commons/yeesun">yeesun</a> -
+      finds outdated dependencies in Jolt projects and updates them in place. A standalone binary that began as a fork of <a href="https://github.com/clj-commons/antq">antq</a>.
     </li>
   </ul>
 
   <p>
-    The six adopted projects and seven of those started here publish through
-    <a href="https://github.com/jlt-commons/docs-engine">docs-engine</a>, so none of them
+    Seven of the adopted projects and seven of those started here publish through
+    <a href="https://github.com/jlt-commons/docs-engine">docs-engine</a>, so none of those
     maintains a site generator of its own, and each site lives at
     <code>jlt-commons.github.io/&lt;repo&gt;/</code>. The rest are recent enough that
     their documentation is still the repo README. Using it is optional.
