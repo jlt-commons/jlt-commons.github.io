@@ -1,6 +1,6 @@
 # Projects
 
-Thirty-seven. Six arrived by adoption, four moved over from jolt-lang, and twenty-seven were
+Forty-nine. Thirteen arrived by adoption, four moved over from jolt-lang, and thirty-two were
 started here.
 
 | project | what it is | arrived by | docs |
@@ -23,42 +23,56 @@ started here.
 | [nexus-jolt](https://github.com/jlt-commons/nexus-jolt) | A Jolt port of [nexus](https://github.com/cjohansen/nexus): data-driven action/effect/placeholder dispatch, used today by the glitter family | started here | [jlt-commons.github.io/nexus-jolt](https://jlt-commons.github.io/nexus-jolt/) |
 | [ftxui-jolt](https://github.com/jlt-commons/ftxui-jolt) | A reagent-style API over [FTXUI](https://github.com/ArthurSonzogni/FTXUI), the C++ terminal UI library: components as functions returning hiccup, rendered through FTXUI's own event loop, focus handling and mouse support | started here | [the repo](https://github.com/jlt-commons/ftxui-jolt) |
 | [glimmer-bui](https://github.com/jlt-commons/glimmer-bui) | A backend for [glimmer](https://github.com/jolt-lang/glimmer) over [BUI](https://github.com/ppmpreetham/BUI), Blender's UI as a standalone C library: panels, number sliders, color swatches, with damage-driven rendering that costs nothing while idle | started here | [the repo](https://github.com/jlt-commons/glimmer-bui) |
+| [cui-jolt](https://github.com/jlt-commons/cui-jolt) | Bindings for [CUI](https://github.com/yappologistic/CUI), about 150 native UI components for C, with the whole API generated from its headers | adoption | [the repo](https://github.com/jlt-commons/cui-jolt) |
+| [jolt-skald](https://github.com/jlt-commons/jolt-skald) | Native desktop GUIs rendered by [Skald](https://github.com/BuLEEto/Skald), the Elm-architecture GUI framework for Odin | adoption | [the repo](https://github.com/jlt-commons/jolt-skald) |
 | [ebb](https://github.com/jlt-commons/ebb) | A port of [missionary](https://github.com/leonoel/missionary): composable tasks and flows with real cancellation and glitch-free dataflow, running on Chez fibers | started here | [jlt-commons.github.io/ebb](https://jlt-commons.github.io/ebb/) |
 | [ensemble](https://github.com/jlt-commons/ensemble) | Erlang processes and the OTP behaviours on Jolt's native fibers: links, monitors, selective receive, `gen_server`, `gen_statem` and supervisors | started here | [the repo](https://github.com/jlt-commons/ensemble) |
 | [tapestry](https://github.com/jlt-commons/tapestry) | Structured concurrency, where a unit of work is a derefable fiber carrying its result, errors, timeouts and cancellation. A port of [teknql/tapestry](https://github.com/teknql/tapestry) onto `core.async` | from jolt-lang | [the repo](https://github.com/jlt-commons/tapestry) |
 | [duratom](https://github.com/jlt-commons/duratom) | A durable atom that writes every change through to a pluggable backend. A port of [jimpil/duratom](https://github.com/jimpil/duratom) | from jolt-lang | [the repo](https://github.com/jlt-commons/duratom) |
+| [warden](https://github.com/jlt-commons/warden) | Circuit breaker, retry, rate limiter, bulkhead, time limiter and cache, with [resilience4j](https://github.com/resilience4j/resilience4j)'s semantics in plain Clojure | started here | [the repo](https://github.com/jlt-commons/warden) |
+| [plumeria](https://github.com/jlt-commons/plumeria) | A keep-alive HTTP/1.1 server that runs each connection on its own Jolt fiber, so handlers make plain blocking calls while the sockets underneath stay non-blocking | adoption | [jlt-commons.github.io/plumeria](https://jlt-commons.github.io/plumeria/) |
+| [h2o-jolt](https://github.com/jlt-commons/h2o-jolt) | A Ring adapter over the [h2o](https://github.com/h2o/h2o) HTTP server, serving HTTP/1.1 and HTTP/2 in cleartext or over TLS | started here | [the repo](https://github.com/jlt-commons/h2o-jolt) |
 | [instaparse](https://github.com/jlt-commons/instaparse) | [instaparse](https://github.com/Engelberg/instaparse) on Jolt: parsers from EBNF or ABNF grammars, including left-recursive and ambiguous ones | from jolt-lang | [the repo](https://github.com/jlt-commons/instaparse) |
 | [mulog](https://github.com/jlt-commons/mulog) | The published [mulog](https://github.com/BrunoBonacci/mulog) 0.9.0, with the Java classes it bundles supplied by portable Jolt registrations | from jolt-lang | [the repo](https://github.com/jlt-commons/mulog) |
 | [aws-api-jolt](https://github.com/jlt-commons/aws-api-jolt) | The unmodified [cognitect aws-api](https://github.com/cognitect-labs/aws-api) Maven release running on Jolt. It supplies an HTTP client and a host-class declaration, and nothing is forked | started here | [the repo](https://github.com/jlt-commons/aws-api-jolt) |
 | [clj-to-ys](https://github.com/jlt-commons/clj-to-ys) | Translates Clojure source into idiomatic [YS (YAMLScript)](https://yamlscript.org), built on the instaparse port | started here | [the repo](https://github.com/jlt-commons/clj-to-ys) |
 | [jolt-openldk](https://github.com/jlt-commons/jolt-openldk) | Java libraries from Jolt with no JVM, by loading SBCL with [OpenLDK](https://github.com/atgreen/openldk) into the Jolt process and calling across a small C shim. Alpha | started here | [the repo](https://github.com/jlt-commons/jolt-openldk) |
 | [dodeca](https://github.com/jlt-commons/dodeca) | A port of [A5](https://github.com/felixpalmer/a5), the equal-area pentagonal discrete global grid: indexing, the cell hierarchy, cell measures and grid disks | started here | [the repo](https://github.com/jlt-commons/dodeca) |
+| [buzz-parse](https://github.com/jlt-commons/buzz-parse) | An HTML parser built on [lexbor](https://github.com/lexbor/lexbor), with [crouton](https://github.com/weavejester/crouton)'s API plus CSS selectors and fragment parsing | started here | [the repo](https://github.com/jlt-commons/buzz-parse) |
+| [jotdown](https://github.com/jlt-commons/jotdown) | A dependency-free Markdown parser for CommonMark and GitHub's extensions, with hiccup or HTML output. A port of [flowdown](https://github.com/localixai/flowdown) | started here | [the repo](https://github.com/jlt-commons/jotdown) |
+| [yyjson-jolt](https://github.com/jlt-commons/yyjson-jolt) | JSON over the [yyjson](https://github.com/ibireme/yyjson) C library, with a `clojure.data.json`-shaped API | adoption | [the repo](https://github.com/jlt-commons/yyjson-jolt) |
+| [minisign-jolt](https://github.com/jlt-commons/minisign-jolt) | [minisign](https://github.com/jedisct1/minisign) signatures: generate keys, sign and verify, with files the minisign CLI reads and writes | adoption | [the repo](https://github.com/jlt-commons/minisign-jolt) |
 | [writ](https://github.com/jlt-commons/writ) | Checks plain Clojure against a spec of what the code is for: signatures, plus laws run through test.check. Built as a gate for code an LLM writes | started here | [the repo](https://github.com/jlt-commons/writ) |
 | [lev](https://github.com/jlt-commons/lev) | A decision engine that answers typed questions about a state with calibrated probabilities, using small encoder models or a GGUF chat model through llama.cpp | started here | [the repo](https://github.com/jlt-commons/lev) |
 | [augur](https://github.com/jlt-commons/augur) | Statistics for forecasting and learning from outcomes: online Bayesian posteriors with forgetting, calibration, logistic hazards, change-point detection and forecast scoring | started here | [the repo](https://github.com/jlt-commons/augur) |
 | [jolt-metrics](https://github.com/jlt-commons/jolt-metrics) | Code metrics for Clojure, Jolt and Scheme, led by a ranked refactoring queue. Every metric is checked against a writ spec | started here | [the repo](https://github.com/jlt-commons/jolt-metrics) |
+| [is-jolt-fast-yet](https://github.com/jlt-commons/is-jolt-fast-yet) | Benchmarks tracking how Jolt performs against JVM Clojure, babashka and jank over time. A fork of [is-jank-fast-yet](https://github.com/kylc/is-jank-fast-yet) | adoption | [jlt-commons.github.io/is-jolt-fast-yet](https://jlt-commons.github.io/is-jolt-fast-yet/) |
 | [overseer](https://github.com/jlt-commons/overseer) | A local-first agent loop: sensors watch the screen, camera or clipboard, lev decides, and a Jolt function acts on the answer | started here | [the repo](https://github.com/jlt-commons/overseer) |
 | [jolt-lsp](https://github.com/jlt-commons/jolt-lsp) | A language server and agent toolset for Jolt projects: one pure engine over an in-memory index, with MCP, JSON CLI and LSP as thin transports | started here | [the repo](https://github.com/jlt-commons/jolt-lsp) |
 | [jolt-nrepl-mcp](https://github.com/jlt-commons/jolt-nrepl-mcp) | An MCP server, written in Jolt, that gives a coding agent a persistent nREPL session: evaluate, reload, run tests, repair syntax and make structural edits | started here | [the repo](https://github.com/jlt-commons/jolt-nrepl-mcp) |
 | [jolt-skills](https://github.com/jlt-commons/jolt-skills) | Agent skills for building on the jolt-lang and jlt-commons stack, from projects and FFI to web, data, GUI, games and concurrency | started here | [the repo](https://github.com/jlt-commons/jolt-skills) |
-| [nrepl-kimi-code-plugin](https://github.com/jlt-commons/nrepl-kimi-code-plugin) | A Kimi Code plugin, written in Jolt, that evaluates in a persistent Jolt nREPL session | started here | [the repo](https://github.com/jlt-commons/nrepl-kimi-code-plugin) |
+| [jolt-kimi-plugin](https://github.com/jlt-commons/jolt-kimi-plugin) | A Kimi Code plugin, written in Jolt, that evaluates in a persistent Jolt nREPL session | started here | [the repo](https://github.com/jlt-commons/jolt-kimi-plugin) |
+| [jolt-claude-plugin](https://github.com/jlt-commons/jolt-claude-plugin) | A Claude Code plugin that runs jolt-lsp after every edit of a Clojure file, repairing a dropped paren where it can and reporting what it can't | started here | [the repo](https://github.com/jlt-commons/jolt-claude-plugin) |
+| [yeesun](https://github.com/jlt-commons/yeesun) | Finds outdated dependencies in Jolt projects and updates them in place. A standalone binary that began as a fork of [antq](https://github.com/clj-commons/antq) | adoption | [the repo](https://github.com/jlt-commons/yeesun) |
 
-The six adopted ones were transferred rather than forked, so their stars, issues and
-history came with them, and the old URLs still redirect. Each keeps its original
-maintainer. All six are on the shared engine, so their sites live at
-`jlt-commons.github.io/<repo>/`.
+The thirteen adopted ones were transferred, so their stars, issues and history came with
+them, and the old URLs still redirect. The first six were raylib-jlt, raygui-jlt,
+raylib-ios, glitter, glitter-gl and glitter-uikit. plumeria, yeesun, is-jolt-fast-yet,
+cui-jolt, jolt-skald, yyjson-jolt and minisign-jolt followed. Two of those have an earlier
+life elsewhere: yeesun began as a fork of antq, and is-jolt-fast-yet as a fork of
+is-jank-fast-yet.
 
 Four came from [jolt-lang](https://github.com/jolt-lang): instaparse, tapestry, duratom
 and mulog. They are Jolt ports of established Clojure libraries that Jolt's author made
 inside the language organization, then transferred here once the split described below
 was agreed. Their `jolt-lang/...` URLs redirect.
 
-Twenty-seven were started here rather than adopted, by two different people. Jolt's author
-started twenty of them. The first eight were raylib-android, ebb, ftxui-jolt, ensemble,
-writ, lev, clj-to-ys and graviton, and since October twelve more have followed: ents,
-slipstream, upbge-jolt, glimmer-bui, dodeca, augur, jolt-metrics, overseer, and four
-pieces of agent and editor tooling in jolt-lsp, jolt-nrepl-mcp, jolt-skills and
-nrepl-kimi-code-plugin. A different maintainer started the other seven. glitter-core, uikit-demo and
+Thirty-two were started here rather than adopted, by two different people. Jolt's author
+started twenty-five of them. The first eight were raylib-android, ebb, ftxui-jolt, ensemble,
+writ, lev, clj-to-ys and graviton, and since October seventeen more have followed: ents,
+slipstream, upbge-jolt, glimmer-bui, dodeca, augur, jolt-metrics, overseer,
+buzz-parse, h2o-jolt, warden, jotdown, and five pieces of agent and editor tooling in
+jolt-lsp, jolt-nrepl-mcp, jolt-skills, jolt-kimi-plugin and jolt-claude-plugin. A different maintainer started the other seven. glitter-core, uikit-demo and
 nexus-jolt were extracted from glitter to fix the "GTK4 required even though it's never
 called" limitation glitter-uikit and glitter-gl's own READMEs had named as future work
 (see [jlt-commons/meta#1](https://github.com/jlt-commons/meta/issues/1) for the
@@ -66,8 +80,8 @@ proposal). raylib-jolt-demo and raylib-ios-demo took the examples out of raylib-
 raylib-ios, so those two repos now hold only the bindings and the platform. aws-api-jolt
 and jolt-openldk are the other two.
 
-Thirteen of the thirty-seven publish through the shared engine. The rest are recent
-enough that their documentation is still the repo README.
+Fourteen of the forty-nine publish through the shared engine, and is-jolt-fast-yet has a
+results page of its own. The rest are recent enough that their documentation is still the repo README.
 
 raylib-ios and raylib-ios-demo each carry a `NOTICE` worth reading before a fork. Both
 are EPL 2.0, but three scenes come from
@@ -104,7 +118,7 @@ That includes Jolt's own author, Dmitri Sotnikov, who put the split plainly:
 
 So the two organizations are halves of one arrangement the language's author
 suggested, and four [jolt-lang](https://github.com/jolt-lang) projects have since moved
-here on that basis. It runs the other way as well. Twenty projects were started in this
+here on that basis. It runs the other way as well. Twenty-five projects were started in this
 organization by the same author, beginning with ebb and raylib-android. These two adoptions
 were the first test of the arrangement, and the reason the adoption track leads rather
 than incubation.
