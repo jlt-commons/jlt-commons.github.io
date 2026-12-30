@@ -1,6 +1,6 @@
 # Projects
 
-Forty-nine. Thirteen arrived by adoption, four moved over from jolt-lang, and thirty-two were
+Fifty. Thirteen arrived by adoption, four moved over from jolt-lang, and thirty-three were
 started here.
 
 | project | what it is | arrived by | docs |
@@ -16,11 +16,11 @@ started here.
 | [slipstream](https://github.com/jlt-commons/slipstream) | GPU vector rendering through [Slughorn](https://github.com/AlphaPixel/slughorn): a declarative scene compiler, a reference GLFW renderer, and an incremental glimmer backend with gradients, masks, compositing, SDF/MSDF and shader effects | started here | [the repo](https://github.com/jlt-commons/slipstream) |
 | [upbge-jolt](https://github.com/jlt-commons/upbge-jolt) | A Jolt nREPL inside the UPBGE/Blender game engine in place of its Python API, so CIDER, Calva or Cursive can evaluate against the running editor or game | started here | [the repo](https://github.com/jlt-commons/upbge-jolt) |
 | [glitter-core](https://github.com/jlt-commons/glitter-core) | The natives-free two-thirds of glitter: the Replicant-style reconciler and `IRender`/`IMemory` protocols, with no toolkit dependency at all. What glitter, glitter-uikit, and uikit-demo all build on | started here | [jlt-commons.github.io/glitter-core](https://jlt-commons.github.io/glitter-core/) |
-| [glitter](https://github.com/jlt-commons/glitter) | A [Replicant](https://github.com/cjohansen/replicant)-style GTK4 renderer built on glitter-core: one state atom, a pure `state -> hiccup` view, event handlers as data | adoption | [jlt-commons.github.io/glitter](https://jlt-commons.github.io/glitter/) |
+| [glitter](https://github.com/jlt-commons/glitter) | A [Replicant](https://codeberg.org/cjohansen/replicant)-style GTK4 renderer built on glitter-core: one state atom, a pure `state -> hiccup` view, event handlers as data | adoption | [jlt-commons.github.io/glitter](https://jlt-commons.github.io/glitter/) |
 | [glitter-gl](https://github.com/jlt-commons/glitter-gl) | OpenGL geometry, matrices and shaders for glitter, plus a `:gl-area` widget to draw them in | adoption | [jlt-commons.github.io/glitter-gl](https://jlt-commons.github.io/glitter-gl/) |
 | [glitter-uikit](https://github.com/jlt-commons/glitter-uikit) | the same renderer model driving native macOS `NSView` widgets through AppKit, rather than GTK4 | adoption | [jlt-commons.github.io/glitter-uikit](https://jlt-commons.github.io/glitter-uikit/) |
 | [uikit-demo](https://github.com/jlt-commons/uikit-demo) | A demo of glitter-uikit: a hub of live example windows (counter, currency converter, live FX, particle toy) built as a real macOS app bundle | started here | [jlt-commons.github.io/uikit-demo](https://jlt-commons.github.io/uikit-demo/) |
-| [nexus-jolt](https://github.com/jlt-commons/nexus-jolt) | A Jolt port of [nexus](https://github.com/cjohansen/nexus): data-driven action/effect/placeholder dispatch, used today by the glitter family | started here | [jlt-commons.github.io/nexus-jolt](https://jlt-commons.github.io/nexus-jolt/) |
+| [nexus-jolt](https://github.com/jlt-commons/nexus-jolt) | A Jolt port of [nexus](https://codeberg.org/cjohansen/nexus): data-driven action/effect/placeholder dispatch, used today by the glitter family | started here | [jlt-commons.github.io/nexus-jolt](https://jlt-commons.github.io/nexus-jolt/) |
 | [ftxui-jolt](https://github.com/jlt-commons/ftxui-jolt) | A reagent-style API over [FTXUI](https://github.com/ArthurSonzogni/FTXUI), the C++ terminal UI library: components as functions returning hiccup, rendered through FTXUI's own event loop, focus handling and mouse support | started here | [the repo](https://github.com/jlt-commons/ftxui-jolt) |
 | [glimmer-bui](https://github.com/jlt-commons/glimmer-bui) | A backend for [glimmer](https://github.com/jolt-lang/glimmer) over [BUI](https://github.com/ppmpreetham/BUI), Blender's UI as a standalone C library: panels, number sliders, color swatches, with damage-driven rendering that costs nothing while idle | started here | [the repo](https://github.com/jlt-commons/glimmer-bui) |
 | [cui-jolt](https://github.com/jlt-commons/cui-jolt) | Bindings for [CUI](https://github.com/yappologistic/CUI), about 150 native UI components for C, with the whole API generated from its headers | adoption | [the repo](https://github.com/jlt-commons/cui-jolt) |
@@ -45,6 +45,7 @@ started here.
 | [writ](https://github.com/jlt-commons/writ) | Checks plain Clojure against a spec of what the code is for: signatures, plus laws run through test.check. Built as a gate for code an LLM writes | started here | [the repo](https://github.com/jlt-commons/writ) |
 | [lev](https://github.com/jlt-commons/lev) | A decision engine that answers typed questions about a state with calibrated probabilities, using small encoder models or a GGUF chat model through llama.cpp | started here | [the repo](https://github.com/jlt-commons/lev) |
 | [augur](https://github.com/jlt-commons/augur) | Statistics for forecasting and learning from outcomes: online Bayesian posteriors with forgetting, calibration, logistic hazards, change-point detection and forecast scoring | started here | [the repo](https://github.com/jlt-commons/augur) |
+| [wanderlust](https://github.com/jlt-commons/wanderlust) | Discrete optimization with no dependencies: describe a problem as a map and search it with annealing, tabu, parallel tempering and other local-search strategies, async if you like | started here | [the repo](https://github.com/jlt-commons/wanderlust) |
 | [jolt-metrics](https://github.com/jlt-commons/jolt-metrics) | Code metrics for Clojure, Jolt and Scheme, led by a ranked refactoring queue. Every metric is checked against a writ spec | started here | [the repo](https://github.com/jlt-commons/jolt-metrics) |
 | [is-jolt-fast-yet](https://github.com/jlt-commons/is-jolt-fast-yet) | Benchmarks tracking how Jolt performs against JVM Clojure, babashka and jank over time. A fork of [is-jank-fast-yet](https://github.com/kylc/is-jank-fast-yet) | adoption | [jlt-commons.github.io/is-jolt-fast-yet](https://jlt-commons.github.io/is-jolt-fast-yet/) |
 | [overseer](https://github.com/jlt-commons/overseer) | A local-first agent loop: sensors watch the screen, camera or clipboard, lev decides, and a Jolt function acts on the answer | started here | [the repo](https://github.com/jlt-commons/overseer) |
@@ -67,11 +68,11 @@ and mulog. They are Jolt ports of established Clojure libraries that Jolt's auth
 inside the language organization, then transferred here once the split described below
 was agreed. Their `jolt-lang/...` URLs redirect.
 
-Thirty-two were started here rather than adopted, by two different people. Jolt's author
-started twenty-five of them. The first eight were raylib-android, ebb, ftxui-jolt, ensemble,
-writ, lev, clj-to-ys and graviton, and since October seventeen more have followed: ents,
+Thirty-three were started here rather than adopted, by two different people. Jolt's author
+started twenty-six of them. The first eight were raylib-android, ebb, ftxui-jolt, ensemble,
+writ, lev, clj-to-ys and graviton, and since October eighteen more have followed: ents,
 slipstream, upbge-jolt, glimmer-bui, dodeca, augur, jolt-metrics, overseer,
-buzz-parse, h2o-jolt, warden, jotdown, and five pieces of agent and editor tooling in
+buzz-parse, h2o-jolt, warden, jotdown, wanderlust, and five pieces of agent and editor tooling in
 jolt-lsp, jolt-nrepl-mcp, jolt-skills, jolt-kimi-plugin and jolt-claude-plugin. A different maintainer started the other seven. glitter-core, uikit-demo and
 nexus-jolt were extracted from glitter to fix the "GTK4 required even though it's never
 called" limitation glitter-uikit and glitter-gl's own READMEs had named as future work
@@ -80,7 +81,7 @@ proposal). raylib-jolt-demo and raylib-ios-demo took the examples out of raylib-
 raylib-ios, so those two repos now hold only the bindings and the platform. aws-api-jolt
 and jolt-openldk are the other two.
 
-Fourteen of the forty-nine publish through the shared engine, and is-jolt-fast-yet has a
+Fourteen of the fifty publish through the shared engine, and is-jolt-fast-yet has a
 results page of its own. The rest are recent enough that their documentation is still the repo README.
 
 raylib-ios and raylib-ios-demo each carry a `NOTICE` worth reading before a fork. Both
@@ -118,7 +119,7 @@ That includes Jolt's own author, Dmitri Sotnikov, who put the split plainly:
 
 So the two organizations are halves of one arrangement the language's author
 suggested, and four [jolt-lang](https://github.com/jolt-lang) projects have since moved
-here on that basis. It runs the other way as well. Twenty-five projects were started in this
+here on that basis. It runs the other way as well. Twenty-six projects were started in this
 organization by the same author, beginning with ebb and raylib-android. These two adoptions
 were the first test of the arrangement, and the reason the adoption track leads rather
 than incubation.
